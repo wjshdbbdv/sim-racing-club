@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RACER F1 CLUB — Профессиональный Симрейсинг</title>
+    <style>
+        /* Общие стили */
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        /* Шапка и Навигация */
+        header {
+            background-color: rgba(255, 0, 0, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        nav {
+            display: flex;
+            gap: 15px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            opacity: 1;
+            border-bottom: 2px solid #fff;
+        }
+
+        /* Главный баннер (Hero) */
+        .hero {
+            padding: 140px 20px 80px 20px;
+            text-align: center;
+            background: linear-gradient(rgba(11, 11, 11, 0.8), #0b0b0b);
+            border-bottom: 3px solid #ff0000;
+        }
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .hero p {
+            font-size: 16px;
+            color: #cccccc;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Кнопки */
+        .btn {
+            background-color: #ff0000;
+            color: white;
+            padding: 16px 32px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 4px;
+            display: inline-block;
+            transition: 0.3s all ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+        }
+        .btn:hover {
+            background-color: #fff;
+            color: #ff0000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Секции контента */
+        section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            text-align: center;
+            position: relative;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            color: #ff0000;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #fff;
+            margin: 10px auto 0 auto;
+        }
+
+        /* Блоки про Симрейсинг */
+        .info-block {
+            background: #161616;
+            border-left: 5px solid #ff0000;
+            padding: 25px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+        .info-block h3 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #fff;
+        }
+
+        /* Сетка нашего клуба (Что у нас есть) */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        .card {
+            background-color: #121212;
+            border: 1px solid #222;
+            border-radius: 6px;
+            padding: 30px;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .card:hover {
+            border-color: #ff0000;
+            background-color: #161616;
+            transform: translateY(-5px);
+        }
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #ff0000;
+        }
+
+        /* Контакты / Футер */
+        footer {
+            background-color: #000000;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        .insta-box {
+            background: #1c1c1c;
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 8px;
+            border: 1px dashed #ff0000;
+            margin-top: 20px;
+        }
+        .insta-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .insta-link:hover {
+            color: #ff0000;
+        }
+        .footer-credits {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #555555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта с навигацией -->
+    <header>
+        <div class="logo">RACER F1 CLUB</div>
+        <nav>
+            <a href="#about">Что это?</a>
+            <a href="#features">У нас в клубе</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <!-- Главный экран -->
+    <div class="hero">
+        <h1>ДОБРО ПОЖАЛОВАТЬ В МИР СКОРОСТИ!</h1>
+        <p>Испытайте запредельные перегрузки, чистый адреналин и бескомпромиссную точность управления на лучших трассах планеты.</p>
+        <a href="https://www.instagram.com/burhanovichh_/" target="_blank" class="btn">ЗАБРОНИРОВАТЬ КОКПИТ</a>
+    </div>
+
+    <!-- Секция: Что такое симрейсинг -->
+    <section id="about">
+        <div class="section-title">Что такое Симрейсинг?</div>
+        
+        <div class="info-block">
+            <h3>Это не просто игра, это полноценный спорт</h3>
+            <p>Симрейсинг (Simracing) — это виртуальные гонки на сверхточных симуляторах. Здесь нет аркадной физики. Каждая кочка на асфальте, износ резины, температура тормозов, аэродинамика и поведение машины на скорости 300 км/ч просчитываются физическим движком один в один как в реальной жизни.</p>
+        </div>
+
+        <div class="info-block">
+            <h3>Где тренируются профессионалы</h3>
+            <p>Мировые пилоты Формулы-1 и топовых раллийных серий проводят сотни часов в симуляторах, чтобы заучивать трассы и оттачивать технику до автоматизма. Симрейсинг дает возможность каждому прочувствовать то, что доступно лишь пилотам болидов на реальных гоночных треках.</p>
+        </div>
+    </section>
+
+    <!-- Секция: Что есть в нашем клубе -->
+    <section id="features">
+        <div class="section-title">Что ждет тебя в RACER F1 CLUB</div>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">🏁</div>
+                <h3>Топовая лазерная обратная связь</h3>
+                <p>Профессиональные рулевые базы Direct Drive (прямой привод) передают малейший срыв оси, занос или потерю сцепления прямо в твои руки с хирургической точностью.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💺</div>
+                <h3>Гоночные Кокпиты</h3>
+                <p>Анатомические спортивные ковши и жесткие алюминиевые рамы, которые полностью воссоздают посадку пилота формульного болида или раллийного авто.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👟</div>
+                <h3>Тензометрические педали</h3>
+                <p>Профессиональные педали тормоза, которые реагируют не на угол нажатия, а на силу твоего давления (Load Cell), прямо как в настоящих болидах.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>Любые дисциплины на выбор</h3>
+                <p>Попробуй себя в кольцевых гонках Формулы-1, жестком кузовном чемпионате GT3 или отправляйся на опаснейшие гравийные спецучастки мирового ралли!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер и Контакты -->
+    <footer id="contacts">
+        <div class="section-title">Ждем тебя на треке</div>
+        <p>Готов показать лучшее время круга? Залетай к нам, занимай кокпит и жми газ в пол!</p>
+        
+        <div class="insta-box">
+            <p style="margin: 0 0 10px 0; font-size: 14px; color: #aaa;">По вопросам бронирования и сотрудничества:</p>
+            <a href="https://www.instagram.com/burhanovichh_/" target="_blank" class="insta-link">
+                📸 Instagram: @burhanovichh_
+            </a>
+        </div>
+
+        <div class="footer-credits">
+            &copy; 2026 RACER F1 CLUB. Все права защищены. Designed for absolute speed.
+        </div>
+    </footer>
+
+</body>
+</html>
